@@ -29,12 +29,12 @@ jobs:
       run:
         working-directory: rust
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # mise installs the toolchain mise.toml pins: the committed wasm is byte-compared
       # below and rustc embeds version-specific bytes, so a floating toolchain would fail
       # the comparison at every Rust release.
-      - uses: jdx/mise-action@v5.5.0
-      - uses: Swatinem/rust-cache@v2.9.3
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: rust
       - run: cargo fmt --check
@@ -46,7 +46,7 @@ jobs:
           cmp target/wasm32-unknown-unknown/release/tokzip_wasm.wasm ../wasm/tokzip.wasm
       - name: Upload the rebuilt module when verification fails
         if: failure()
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: rebuilt-wasm
           path: rust/target/wasm32-unknown-unknown/release/tokzip_wasm.wasm
