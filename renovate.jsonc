@@ -1,15 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>WillBooster/willbooster-configs:renovate.jsonc"],
-  "packageRules": [
-    // 8.0.0: The forced override breaks execa 8 and 9 used by semantic-release: they import the default export and use _parse, both removed in v8; fixing the consumers requires a patch. https://github.com/moxystudio/node-cross-spawn/releases/tag/v8.0.0
-    {
-      "enabled": false,
-      "matchDepNames": ["cross-spawn"],
-      "matchJsonata": [
-        "$matchRegexOrGlob(newVersion, '/^v?(8[.]0[.]0)$/')",
-        "newValue != currentValue and $matchRegexOrGlob(newValue, '/^[~^=<>]*v?(8[.]0[.]0)$/')",
-      ],
-    },
-  ],
 }
