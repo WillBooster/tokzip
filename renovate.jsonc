@@ -1,4 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>WillBooster/willbooster-configs:renovate.jsonc"],
+  "extends": [
+    "github>WillBooster/willbooster-configs:renovate.jsonc",
+    "github>WillBooster/willbooster-configs:renovate-cargo-automerge.jsonc",
+  ],
 }
