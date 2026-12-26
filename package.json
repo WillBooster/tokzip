@@ -51,9 +51,9 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "bench": "bun scripts/bench/bench.ts",
+    "bench": "bun run build/wasm && bun scripts/bench/bench.ts",
     "build": "bun run build/wasm && build-ts lib --input src/index.ts --module-type esm",
-    "build/wasm": "cargo build --release --target wasm32-unknown-unknown --manifest-path rust/Cargo.toml -p tokzip-wasm && cp rust/target/wasm32-unknown-unknown/release/tokzip_wasm.wasm wasm/tokzip.wasm",
+    "build/wasm": "cargo build --locked --release --target wasm32-unknown-unknown --manifest-path rust/Cargo.toml -p tokzip-wasm && mkdir -p wasm THIRD_PARTY_NOTICES/rust && cp rust/target/wasm32-unknown-unknown/release/tokzip_wasm.wasm wasm/tokzip.wasm && cp \"$(rustc --print sysroot)/share/doc/rust/COPYRIGHT-library.html\" THIRD_PARTY_NOTICES/rust/ && rustc -V > THIRD_PARTY_NOTICES/rust/version.txt",
     "cleanup": "bun wb lint --fix --format",
     "format": "bun wb lint --format",
     "lint": "bun wb lint",

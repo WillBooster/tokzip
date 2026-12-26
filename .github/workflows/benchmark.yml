@@ -29,6 +29,7 @@ jobs:
           path: tokzip-corpus
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - run: bun install --frozen-lockfile
+      - run: bun run build/wasm
       - name: Run benchmark (size + speed + round-trip verification)
         run: bun scripts/bench/bench.ts --speed --json .tmp/bench.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
