@@ -132,7 +132,7 @@ before updating the patched development dependencies.
 ```bash
 mise install          # bun, node, rust (+ wasm32-unknown-unknown)
 bun install
-bun run build         # rust → wasm/tokzip.wasm (committed; rebuild after codec changes), then builds dist/
+bun run build         # rust → wasm/tokzip.wasm and toolchain notices, then builds dist/
 bun test              # round-trip and resilience tests through the wasm build
 cargo test --release --manifest-path rust/Cargo.toml
 bun run train         # new-format development only: read FORMAT.md before overwriting frozen assets

@@ -1,10 +1,3 @@
-/**
- * Compression benchmark on the corpus bench split: tokzip (the committed wasm build) against
- * brotli -11, zstd -19, and gzip -9, as size ratios per language and per size bucket, with a
- * lossless round-trip check of every tokzip frame.
- *
- *   bun scripts/bench/bench.ts [--speed] [--codec-only] [--repeat <count>] [--input <documents.jsonl>] [--json <out.json>]
- */
 import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
